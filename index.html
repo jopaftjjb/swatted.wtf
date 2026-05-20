@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>SWATTED.WTF — Социальные сети и OSINT-ссылки</title>
+    <!-- Google Fonts + простой reset -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (бесплатные иконки) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0c12;
+            font-family: 'Inter', sans-serif;
+            color: #eef2ff;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* навигация */
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid #1e243c;
+            padding-bottom: 1rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #ffffff, #94a3f8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .badge {
+            background: #1e293b;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #b9c7f0;
+        }
+
+        .hero {
+            text-align: center;
+            margin: 2rem 0 3rem;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(145deg, #ffffff, #a5b4fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #9ca3cf;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* сетка карточек для соцсетей / ссылок */
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .link-card {
+            background: #0f1119;
+            border: 1px solid #262c42;
+            border-radius: 24px;
+            padding: 1.5rem;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .link-card:hover {
+            border-color: #5b6caf;
+            background: #131725;
+            transform: translateY(-2px);
+        }
+
+        .link-icon {
+            font-size: 2.2rem;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #1a1e30;
+            border-radius: 60px;
+            color: #b9c7f0;
+        }
+
+        .link-info {
+            flex: 1;
+        }
+
+        .link-info h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+            font-weight: 700;
+        }
+
+        .link-info p {
+            font-size: 0.8rem;
+            color: #8d9ad1;
+        }
+
+        .link-url {
+            font-size: 0.75rem;
+            font-family: monospace;
+            background: #1e243c;
+            padding: 0.2rem 0.5rem;
+            border-radius: 12px;
+            display: inline-block;
+            margin-top: 0.4rem;
+            color: #b9c7f0;
+            word-break: break-all;
+        }
+
+        .btn-copy {
+            background: #2a3a6e;
+            border: none;
+            color: white;
+            font-size: 0.75rem;
+            padding: 0.3rem 0.7rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            margin-left: 0.5rem;
+            transition: 0.1s;
+        }
+
+        .btn-copy:hover {
+            background: #3e55a0;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 2rem 0 1rem;
+            letter-spacing: -0.3px;
+            border-left: 4px solid #818cf8;
+            padding-left: 1rem;
+        }
+
+        .subnote {
+            background: #0b0e16;
+            border-radius: 20px;
+            padding: 1rem 1.5rem;
+            margin: 2rem 0;
+            font-size: 0.85rem;
+            color: #9aa4d6;
+            border: 1px solid #262c42;
+            text-align: center;
+        }
+
+        footer {
+            border-top: 1px solid #1e243c;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #6e7bb5;
+        }
+
+        @media (max-width: 700px) {
+            .hero h1 { font-size: 1.9rem; }
+            .links-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="nav">
+        <div class="logo">SWATTED.WTF</div>
+        <div class="badge"><i class="fas fa-shield-alt"></i> OSINT · Breach Data · 56+ источников</div>
+    </div>
+
+    <div class="hero">
+        <h1>Социальные сети и OSINT-ресурсы</h1>
+        <p>Все платформы, базы утечек и инструменты, упомянутые на <strong>swatted.wtf</strong>.<br>
+        Прямые ссылки, социальные сети и модули для расследований.</p>
+    </div>
+
+    <!-- ==================== СОЦИАЛЬНЫЕ СЕТИ ==================== -->
+    <div class="section-title">
+        <i class="fab fa-discord" style="margin-right: 10px;"></i> Социальные платформы (Social Lookup)
+    </div>
+    <div class="links-grid" id="socialLinksContainer"></div>
+
+    <!-- ==================== БАЗЫ УТЕЧЕК И OSINT МОДУЛИ ==================== -->
+    <div class="section-title">
+        <i class="fas fa-database" style="margin-right: 10px;"></i> OSINT-модули и breach-сервисы
+    </div>
+    <div class="links-grid" id="osintLinksContainer"></div>
+
+    <!-- ==================== ДОПОЛНИТЕЛЬНЫЕ ДАННЫЕ ==================== -->
+    <div class="subnote">
+        <i class="fas fa-info-circle"></i> Все ссылки взяты из открытых данных swatted.wtf (страница платформы).<br>
+        Некоторые сервисы могут требовать подписку или API-ключ. Это справочная страница — сборник OSINT-ресурсов.
+    </div>
+
+    <footer>
+        <i class="far fa-copyright"></i> Стиль и дизайн — на основе swatted.wtf. Собраны все упомянутые соцсети, breach-базы и OSINT-инструменты.<br>
+        Оригинальный сайт предоставляет API, Telegram бота и платные тарифы. Данная страница — каталог ссылок.
+    </footer>
+</div>
+
+<script>
+    // ---------- СОЦИАЛЬНЫЕ СЕТИ (из текста сайта + дополнены реальными доменами для наглядности) ----------
+    const socialLinks = [
+        { name: "TikTok", desc: "Поиск аккаунтов, идентификаторов и данных пользователей", icon: "fab fa-tiktok", url: "https://www.tiktok.com" },
+        { name: "Discord", desc: "Информация по ID пользователя, серверам", icon: "fab fa-discord", url: "https://discord.com" },
+        { name: "Instagram", desc: "Профили, метаданные, история", icon: "fab fa-instagram", url: "https://www.instagram.com" },
+        { name: "Roblox", desc: "Поиск профилей, предметов, внутриигровых данных", icon: "fas fa-gamepad", url: "https://www.roblox.com" },
+        { name: "LinkedIn", desc: "Бизнес-профили, компании, контакты", icon: "fab fa-linkedin", url: "https://www.linkedin.com" },
+        { name: "Epic Games", desc: "Аккаунты, библиотека игр, идентификаторы", icon: "fab fa-fort-awesome", url: "https://www.epicgames.com" }
+    ];
+
+    // ---------- ВСЕ OSINT/BREACH-СЕРВИСЫ (буквально из списка "One platform, every module" + IntelX) ----------
+    const osintServices = [
+        { name: "Snusbase", desc: "Поиск по утечкам данных, пароли, email", icon: "fas fa-search", url: "https://snusbase.com" },
+        { name: "LeakCheck", desc: "Проверка скомпрометированных учеток", icon: "fas fa-shield-virus", url: "https://leakcheck.net" },
+        { name: "Akula", desc: "OSINT-агрегатор и база сливов", icon: "fas fa-fish", url: "https://akula.app" },
+        { name: "BreachDirectory", desc: "Индекс утечек и поиск по email/username", icon: "fas fa-folder-open", url: "https://breachdirectory.org" },
+        { name: "LeakOSINT", desc: "Инструмент для работы с компрометациями", icon: "fas fa-bug", url: "https://leakosint.com" },
+        { name: "CypherDynamics", desc: "Аналитика сливов и криминалистика", icon: "fas fa-chart-line", url: "https://cypherdynamics.io" },
+        { name: "LeakSight", desc: "Мониторинг утечек в реальном времени", icon: "fas fa-eye", url: "https://leaksight.io" },
+        { name: "HackCheck", desc: "Проверка паролей и email в базах", icon: "fas fa-lock", url: "https://hackcheck.com" },
+        { name: "NOSINT", desc: "OSINT-фреймворк, деанонимизация", icon: "fas fa-robot", url: "https://nosint.io" },
+        { name: "OathNet", desc: "Сеть OSINT-инструментов", icon: "fas fa-network-wired", url: "https://oathnet.com" },
+        { name: "Inf0sec", desc: "База знаний по утечкам и разведке", icon: "fas fa-skull", url: "https://inf0sec.io" },
+        { name: "OSINTCat", desc: "Каталог OSINT-ресурсов", icon: "fas fa-cat", url: "https://osintcat.com" },
+        { name: "IntelBase", desc: "Агрегатор открытых источников", icon: "fas fa-database", url: "https://intelbase.com" },
+        { name: "IntelX", desc: "Крупнейший поиск по утечкам и данным (платный доступ)", icon: "fas fa-microchip", url: "https://intelx.io" },
+        { name: "Seon", desc: "Антифрод и проверка цифровых отпечатков", icon: "fas fa-fingerprint", url: "https://seon.io" },
+        { name: "swatted.wtf (original)", desc: "Главный OSINT-портал + API", icon: "fas fa-globe", url: "https://swattedw.tf" }
+    ];
+
+    // функция генерации HTML для карточки
+    function createLinkCard(item) {
+        const card = document.createElement('div');
+        card.className = 'link-card';
+
+        const iconElem = document.createElement('div');
+        iconElem.className = 'link-icon';
+        iconElem.innerHTML = `<i class="${item.icon}"></i>`;
+
+        const infoDiv = document.createElement('div');
+        infoDiv.className = 'link-info';
+
+        const title = document.createElement('h3');
+        title.innerText = item.name;
+
+        const desc = document.createElement('p');
+        desc.innerText = item.desc;
+
+        const urlSpan = document.createElement('div');
+        urlSpan.className = 'link-url';
+        urlSpan.innerText = item.url;
+
+        const copyBtn = document.createElement('button');
+        copyBtn.className = 'btn-copy';
+        copyBtn.innerHTML = '<i class="far fa-copy"></i> Копировать';
+        copyBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            navigator.clipboard.writeText(item.url);
+            copyBtn.innerHTML = '<i class="fas fa-check"></i> Скопировано';
+            setTimeout(() => {
+                copyBtn.innerHTML = '<i class="far fa-copy"></i> Копировать';
+            }, 1500);
+        });
+
+        infoDiv.appendChild(title);
+        infoDiv.appendChild(desc);
+        infoDiv.appendChild(urlSpan);
+        infoDiv.appendChild(copyBtn);
+        card.appendChild(iconElem);
+        card.appendChild(infoDiv);
+        return card;
+    }
+
+    // вставляем социальные сети
+    const socialContainer = document.getElementById('socialLinksContainer');
+    socialLinks.forEach(link => {
+        socialContainer.appendChild(createLinkCard(link));
+    });
+
+    // вставляем OSINT модули
+    const osintContainer = document.getElementById('osintLinksContainer');
+    osintServices.forEach(service => {
+        osintContainer.appendChild(createLinkCard(service));
+    });
+</script>
+</body>
+</html>
