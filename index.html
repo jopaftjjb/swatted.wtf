@@ -2,322 +2,323 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>взломан auction</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>SWATTED.WTF — Социальные сети и OSINT-ссылки</title>
+    <!-- Google Fonts + простой reset -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (бесплатные иконки) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
-        /* RESET & GLOBAL */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            user-select: none; /* лёгкий эффект "взлома", но ссылку можно скопировать */
         }
 
         body {
-            min-height: 100vh;
-            background: #000000;
-            /* Запасной фон — чёрный, поверх него баннер с фотографией */
-            font-family: 'Courier New', 'Fira Code', monospace;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow-x: hidden;
+            background: #0a0c12;
+            font-family: 'Inter', sans-serif;
+            color: #eef2ff;
+            line-height: 1.5;
         }
 
-        /* ========== БАННЕР (задний план с фотографией, как просили) ========== */
-        /* Использую ваше изображение из base64 (оригинальная ч/б графика с текстом 2THL) */
-        /* Фотография повторяется/масштабируется под экран — выглядит как брутальный баннер */
-        .hacker-backdrop {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAACWCAYAAAAg94ZjAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAZdEVYdFNvZnR3YXJlAHBhaW50Lm5ldCA0LjAuMTM0A1t6AAAAIXRFWHRDcmVhdGlvbiBUaW1lADIwMjU6MDU6MjAgMTQ6Mjg6NTLeu6gAAABxSURBVHhe7cQxAQAgDMCwEv/PUjBYQqpUwDkRERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERERHxPw+T5QABhR4sOAAAAABJRU5ErkJggg==');
-            background-repeat: repeat;
-            background-size: 120px 120px;
-            background-position: 0 0;
-            opacity: 0.65;
-            pointer-events: none;
-        }
-
-        /* дополнительный градиентный налет — агрессивный, как баннер взлома */
-        .hacker-backdrop::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 20% 40%, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.85) 100%);
-            pointer-events: none;
-        }
-
-        /* главный контейнер поверх фона */
-        .hacked-container {
-            position: relative;
-            z-index: 10;
-            max-width: 800px;
-            width: 90%;
-            margin: 2rem auto;
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
             padding: 2rem 1.5rem;
-            background: rgba(0, 0, 0, 0.75);
-            backdrop-filter: blur(3px);
-            border: 3px solid #ff2200;
-            border-radius: 32px;
-            box-shadow: 0 0 25px rgba(255, 30, 0, 0.6), inset 0 0 15px rgba(255, 0, 0, 0.3);
-            text-align: center;
-            transition: 0.2s;
         }
 
-        /* glitch-эффект для главного заголовка */
-        .glitch {
-            font-size: 4rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            color: #ff2200;
-            text-shadow: 0.05em 0 0 rgba(255,0,0,0.75), -0.05em -0.025em 0 rgba(0,255,255,0.75);
-            animation: glitch-shake 0.3s infinite alternate;
-            letter-spacing: 5px;
-            margin-bottom: 0.5rem;
-            word-break: break-word;
+        /* навигация */
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid #1e243c;
+            padding-bottom: 1rem;
         }
 
-        @keyframes glitch-shake {
-            0% { transform: translate(0); text-shadow: 0.03em 0 0 #ff00c1, -0.03em -0.02em 0 #00fff9; }
-            100% { transform: translate(-0.02em, 0.01em); text-shadow: -0.03em 0.01em 0 #ff00c1, 0.03em -0.01em 0 #00fff9; }
-        }
-
-        .sub-message {
-            font-size: 1.3rem;
-            margin: 1.2rem 0;
-            color: #e0e0e0;
-            background: #0a0a0a99;
-            display: inline-block;
-            padding: 0.3rem 1rem;
-            border-left: 5px solid #ff3300;
-            font-family: monospace;
-            font-weight: bold;
-        }
-
-        /* основной текст "сайт взломал auction" с пафосным оформлением */
-        .main-claim {
-            font-size: 2.2rem;
-            font-weight: 900;
-            background: linear-gradient(135deg, #ff4d4d, #ff8800);
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #ffffff, #94a3f8);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            text-shadow: 0 0 8px rgba(255, 68, 0, 0.5);
-            margin: 1.5rem 0 0.5rem;
-            letter-spacing: 1px;
-            word-break: break-word;
         }
 
-        .main-claim span {
-            background: #000;
-            padding: 0 6px;
-            display: inline-block;
-            font-size: 2rem;
+        .badge {
+            background: #1e293b;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #b9c7f0;
         }
 
-        /* анимация моргающего курсора после текста */
-        .typewriter {
-            font-size: 1.3rem;
-            color: #ffaa88;
-            margin: 1rem 0;
-            border-right: 3px solid #ff5500;
-            display: inline-block;
-            white-space: nowrap;
-            overflow: hidden;
-            font-family: monospace;
+        .hero {
+            text-align: center;
+            margin: 2rem 0 3rem;
         }
 
-        /* кнопка телеграм (связь с auction799) */
-        .telegram-button {
-            display: inline-flex;
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(145deg, #ffffff, #a5b4fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #9ca3cf;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* сетка карточек для соцсетей / ссылок */
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .link-card {
+            background: #0f1119;
+            border: 1px solid #262c42;
+            border-radius: 24px;
+            padding: 1.5rem;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .link-card:hover {
+            border-color: #5b6caf;
+            background: #131725;
+            transform: translateY(-2px);
+        }
+
+        .link-icon {
+            font-size: 2.2rem;
+            width: 55px;
+            height: 55px;
+            display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
-            background: #1f2a3a;
-            background-image: linear-gradient(145deg, #2a3f5e, #0f1722);
-            border: 2px solid #ff4d4d;
+            background: #1a1e30;
             border-radius: 60px;
-            padding: 14px 32px;
-            margin: 2rem 0 0.8rem;
-            font-size: 1.5rem;
-            font-weight: bold;
-            font-family: inherit;
-            color: #ffffff;
-            text-decoration: none;
-            transition: all 0.2s cubic-bezier(0.2, 1.2, 0.8, 1);
-            box-shadow: 0 0 12px rgba(255, 60, 0, 0.6);
-            cursor: pointer;
-            backdrop-filter: blur(4px);
+            color: #b9c7f0;
         }
 
-        .telegram-button i {
-            font-size: 2rem;
-            filter: drop-shadow(0 0 3px #ff884d);
+        .link-info {
+            flex: 1;
         }
 
-        .telegram-button:hover {
-            transform: scale(1.03);
-            background: #2a3f5e;
-            border-color: #ff884d;
-            box-shadow: 0 0 22px #ff3300;
-            color: #fff2cc;
+        .link-info h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+            font-weight: 700;
         }
 
-        /* вторичный текст, матричный стиль */
-        .matrix-stats {
-            margin-top: 2rem;
+        .link-info p {
+            font-size: 0.8rem;
+            color: #8d9ad1;
+        }
+
+        .link-url {
             font-size: 0.75rem;
-            color: #5f7f9f;
-            background: #000000aa;
-            padding: 8px 12px;
-            border-radius: 20px;
-            display: inline-block;
             font-family: monospace;
+            background: #1e243c;
+            padding: 0.2rem 0.5rem;
+            border-radius: 12px;
+            display: inline-block;
+            margin-top: 0.4rem;
+            color: #b9c7f0;
+            word-break: break-all;
         }
 
-        /* дополнительные мигающие элементы */
-        .blink-red {
-            animation: blink 1s step-end infinite;
-            color: #ff4444;
-            font-weight: bold;
+        .btn-copy {
+            background: #2a3a6e;
+            border: none;
+            color: white;
+            font-size: 0.75rem;
+            padding: 0.3rem 0.7rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            margin-left: 0.5rem;
+            transition: 0.1s;
         }
 
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.3; text-shadow: 0 0 8px red; }
+        .btn-copy:hover {
+            background: #3e55a0;
         }
 
-        /* адаптив */
-        @media (max-width: 600px) {
-            .glitch { font-size: 2.4rem; }
-            .main-claim { font-size: 1.6rem; }
-            .telegram-button { padding: 10px 20px; font-size: 1.2rem; }
-            .telegram-button i { font-size: 1.5rem; }
-            .hacked-container { padding: 1.2rem; }
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 2rem 0 1rem;
+            letter-spacing: -0.3px;
+            border-left: 4px solid #818cf8;
+            padding-left: 1rem;
         }
 
-        /* эффект "ряби" на заднем фоне как баннерная атака */
-        @keyframes scanlines {
-            0% { background-position: 0 0; }
-            100% { background-position: 0 20px; }
-        }
-        .scan-effect {
-            position: fixed;
-            top:0;
-            left:0;
-            width:100%;
-            height:100%;
-            pointer-events: none;
-            background: repeating-linear-gradient(0deg, rgba(0,255,0,0.03) 0px, rgba(0,255,0,0.03) 2px, transparent 2px, transparent 6px);
-            z-index: 3;
-            animation: scanlines 8s linear infinite;
+        .subnote {
+            background: #0b0e16;
+            border-radius: 20px;
+            padding: 1rem 1.5rem;
+            margin: 2rem 0;
+            font-size: 0.85rem;
+            color: #9aa4d6;
+            border: 1px solid #262c42;
+            text-align: center;
         }
 
-        /* нижний колонтитул */
-        .footer-note {
-            margin-top: 20px;
-            font-size: 0.7rem;
-            color: #aa8866;
+        footer {
+            border-top: 1px solid #1e243c;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #6e7bb5;
+        }
+
+        @media (max-width: 700px) {
+            .hero h1 { font-size: 1.9rem; }
+            .links-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
+<div class="container">
+    <div class="nav">
+        <div class="logo">SWATTED.WTF</div>
+        <div class="badge"><i class="fas fa-shield-alt"></i> OSINT · Breach Data · 56+ источников</div>
+    </div>
 
-<!-- задний фон — БАННЕР С ФОТОГРАФИЕЙ (на основе предоставленного pattern + повтор + тонирование) -->
-<div class="hacker-backdrop"></div>
-<div class="scan-effect"></div> <!-- добавляет динамику как на хакерских баннерах -->
+    <div class="hero">
+        <h1>Социальные сети и OSINT-ресурсы</h1>
+        <p>Все платформы, базы утечек и инструменты, упомянутые на <strong>swatted.wtf</strong>.<br>
+        Прямые ссылки, социальные сети и модули для расследований.</p>
+    </div>
 
-<div class="hacked-container">
-    <!-- символы взлома / предупреждение -->
-    <div class="glitch">
-        ⚡ ACCESS VIOLATION ⚡
+    <!-- ==================== СОЦИАЛЬНЫЕ СЕТИ ==================== -->
+    <div class="section-title">
+        <i class="fab fa-discord" style="margin-right: 10px;"></i> Социальные платформы (Social Lookup)
     </div>
-    
-    <!-- основной месседж: сайт взломал auction -->
-    <div class="main-claim">
-        🧨 САЙТ ВЗЛОМАЛ <span style="background: #111; color:#ff6633;"> AUCTION</span> 🧨
+    <div class="links-grid" id="socialLinksContainer"></div>
+
+    <!-- ==================== БАЗЫ УТЕЧЕК И OSINT МОДУЛИ ==================== -->
+    <div class="section-title">
+        <i class="fas fa-database" style="margin-right: 10px;"></i> OSINT-модули и breach-сервисы
     </div>
-    
-    <!-- декоративная строка с матричным отображением -->
-    <div class="sub-message">
-        # HACKED BY AUCTION #  &nbsp;|&nbsp;  # DEFACED 
+    <div class="links-grid" id="osintLinksContainer"></div>
+
+    <!-- ==================== ДОПОЛНИТЕЛЬНЫЕ ДАННЫЕ ==================== -->
+    <div class="subnote">
+        <i class="fas fa-info-circle"></i> Все ссылки взяты из открытых данных swatted.wtf (страница платформы).<br>
+        Некоторые сервисы могут требовать подписку или API-ключ. Это справочная страница — сборник OSINT-ресурсов.
     </div>
-    
-    <!-- вторая строка с эффектом печати, подчеркивающая контроль -->
-    <div class="typewriter" id="typingLine">
-        >_ system.own() : auction799
-    </div>
-    
-    <!-- КНОПКА СВЯЗИ В ТЕЛЕГРАММ @auction799 -->
-    <a href="https://t.me/auction799" target="_blank" rel="noopener noreferrer" class="telegram-button">
-        <i>✈️</i> 📡 СВЯЗЬ С АДМИНОМ: @auction799
-    </a>
-    
-    <!-- дополнительная информация для убедительности (подпись взломщика) -->
-    <div class="matrix-stats">
-        [ TARGET: jopaftjjb.github.io ] &nbsp;|&nbsp; [ SERVER: ROOTED ] &nbsp;|&nbsp; [ DATA: LEAKED ]<br>
-        ❯❯ BACKDOOR INSTALLED ❮❮ &nbsp;&nbsp;—  AUCTION TEAM —
-    </div>
-    
-    <div class="footer-note">
-        ⚡ telegram: @auction799 | pwned by auction ⚡
-    </div>
+
+    <footer>
+        <i class="far fa-copyright"></i> Стиль и дизайн — на основе swatted.wtf. Собраны все упомянутые соцсети, breach-базы и OSINT-инструменты.<br>
+        Оригинальный сайт предоставляет API, Telegram бота и платные тарифы. Данная страница — каталог ссылок.
+    </footer>
 </div>
 
 <script>
-    // маленький эффект "печати" в строке typewriter (чтобы было динамично)
-    (function() {
-        const typingEl = document.getElementById('typingLine');
-        if(!typingEl) return;
-        const originalText = typingEl.innerText; // ">_ system.own() : auction799"
-        // сбросим содержимое и сделаем красивую анимацию набора
-        typingEl.innerText = '';
-        typingEl.style.borderRight = '3px solid #ff5500';
-        typingEl.style.whiteSpace = 'nowrap';
-        typingEl.style.overflow = 'hidden';
-        typingEl.style.display = 'inline-block';
-        typingEl.style.width = 'auto';
-        let idx = 0;
-        function typeNext() {
-            if (idx < originalText.length) {
-                typingEl.innerText += originalText.charAt(idx);
-                idx++;
-                setTimeout(typeNext, 65);
-            } else {
-                // после окончания — иногда моргаем курсором
-                setInterval(() => {
-                    if(typingEl.style.borderRightColor === '#ff5500')
-                        typingEl.style.borderRightColor = 'transparent';
-                    else
-                        typingEl.style.borderRightColor = '#ff5500';
-                }, 700);
-            }
-        }
-        typeNext();
-    })();
+    // ---------- СОЦИАЛЬНЫЕ СЕТИ (из текста сайта + дополнены реальными доменами для наглядности) ----------
+    const socialLinks = [
+        { name: "TikTok", desc: "Поиск аккаунтов, идентификаторов и данных пользователей", icon: "fab fa-tiktok", url: "https://www.tiktok.com" },
+        { name: "Discord", desc: "Информация по ID пользователя, серверам", icon: "fab fa-discord", url: "https://discord.com" },
+        { name: "Instagram", desc: "Профили, метаданные, история", icon: "fab fa-instagram", url: "https://www.instagram.com" },
+        { name: "Roblox", desc: "Поиск профилей, предметов, внутриигровых данных", icon: "fas fa-gamepad", url: "https://www.roblox.com" },
+        { name: "LinkedIn", desc: "Бизнес-профили, компании, контакты", icon: "fab fa-linkedin", url: "https://www.linkedin.com" },
+        { name: "Epic Games", desc: "Аккаунты, библиотека игр, идентификаторы", icon: "fab fa-fort-awesome", url: "https://www.epicgames.com" }
+    ];
 
-    // дополнительный эффект: меняем background-position баннера (создаем иллюзию движения)
-    let shift = 0;
-    setInterval(() => {
-        const backdrop = document.querySelector('.hacker-backdrop');
-        if(backdrop) {
-            shift = (shift + 2) % 100;
-            backdrop.style.backgroundPosition = `${shift}px ${shift/2}px`;
-        }
-    }, 180);
-    
-    // маленькая деталь: консольное сообщение для "реалистичности"
-    console.log("%c⚠️ САЙТ ВЗЛОМАН АУКЦИОНОМ ⚠️\nhttps://t.me/auction799", "color: #ff6600; font-size: 18px; font-weight: bold; background: black; padding: 8px;");
-    console.log("%c[ROOT ACCESS GRANTED]  —  auction team", "color: lime; font-family: monospace");
+    // ---------- ВСЕ OSINT/BREACH-СЕРВИСЫ (буквально из списка "One platform, every module" + IntelX) ----------
+    const osintServices = [
+        { name: "Snusbase", desc: "Поиск по утечкам данных, пароли, email", icon: "fas fa-search", url: "https://snusbase.com" },
+        { name: "LeakCheck", desc: "Проверка скомпрометированных учеток", icon: "fas fa-shield-virus", url: "https://leakcheck.net" },
+        { name: "Akula", desc: "OSINT-агрегатор и база сливов", icon: "fas fa-fish", url: "https://akula.app" },
+        { name: "BreachDirectory", desc: "Индекс утечек и поиск по email/username", icon: "fas fa-folder-open", url: "https://breachdirectory.org" },
+        { name: "LeakOSINT", desc: "Инструмент для работы с компрометациями", icon: "fas fa-bug", url: "https://leakosint.com" },
+        { name: "CypherDynamics", desc: "Аналитика сливов и криминалистика", icon: "fas fa-chart-line", url: "https://cypherdynamics.io" },
+        { name: "LeakSight", desc: "Мониторинг утечек в реальном времени", icon: "fas fa-eye", url: "https://leaksight.io" },
+        { name: "HackCheck", desc: "Проверка паролей и email в базах", icon: "fas fa-lock", url: "https://hackcheck.com" },
+        { name: "NOSINT", desc: "OSINT-фреймворк, деанонимизация", icon: "fas fa-robot", url: "https://nosint.io" },
+        { name: "OathNet", desc: "Сеть OSINT-инструментов", icon: "fas fa-network-wired", url: "https://oathnet.com" },
+        { name: "Inf0sec", desc: "База знаний по утечкам и разведке", icon: "fas fa-skull", url: "https://inf0sec.io" },
+        { name: "OSINTCat", desc: "Каталог OSINT-ресурсов", icon: "fas fa-cat", url: "https://osintcat.com" },
+        { name: "IntelBase", desc: "Агрегатор открытых источников", icon: "fas fa-database", url: "https://intelbase.com" },
+        { name: "IntelX", desc: "Крупнейший поиск по утечкам и данным (платный доступ)", icon: "fas fa-microchip", url: "https://intelx.io" },
+        { name: "Seon", desc: "Антифрод и проверка цифровых отпечатков", icon: "fas fa-fingerprint", url: "https://seon.io" },
+        { name: "swatted.wtf (original)", desc: "Главный OSINT-портал + API", icon: "fas fa-globe", url: "https://swattedw.tf" }
+    ];
+
+    // функция генерации HTML для карточки
+    function createLinkCard(item) {
+        const card = document.createElement('div');
+        card.className = 'link-card';
+
+        const iconElem = document.createElement('div');
+        iconElem.className = 'link-icon';
+        iconElem.innerHTML = `<i class="${item.icon}"></i>`;
+
+        const infoDiv = document.createElement('div');
+        infoDiv.className = 'link-info';
+
+        const title = document.createElement('h3');
+        title.innerText = item.name;
+
+        const desc = document.createElement('p');
+        desc.innerText = item.desc;
+
+        const urlSpan = document.createElement('div');
+        urlSpan.className = 'link-url';
+        urlSpan.innerText = item.url;
+
+        const copyBtn = document.createElement('button');
+        copyBtn.className = 'btn-copy';
+        copyBtn.innerHTML = '<i class="far fa-copy"></i> Копировать';
+        copyBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            navigator.clipboard.writeText(item.url);
+            copyBtn.innerHTML = '<i class="fas fa-check"></i> Скопировано';
+            setTimeout(() => {
+                copyBtn.innerHTML = '<i class="far fa-copy"></i> Копировать';
+            }, 1500);
+        });
+
+        infoDiv.appendChild(title);
+        infoDiv.appendChild(desc);
+        infoDiv.appendChild(urlSpan);
+        infoDiv.appendChild(copyBtn);
+        card.appendChild(iconElem);
+        card.appendChild(infoDiv);
+        return card;
+    }
+
+    // вставляем социальные сети
+    const socialContainer = document.getElementById('socialLinksContainer');
+    socialLinks.forEach(link => {
+        socialContainer.appendChild(createLinkCard(link));
+    });
+
+    // вставляем OSINT модули
+    const osintContainer = document.getElementById('osintLinksContainer');
+    osintServices.forEach(service => {
+        osintContainer.appendChild(createLinkCard(service));
+    });
 </script>
 </body>
 </html>
